@@ -1,61 +1,110 @@
-import { planToMarkdown } from '../lib/hirebrief.js';
+import { computeCompleteness, normalizeScorecard, planToCsv, planToMarkdown, weightedScore } from '../lib/hirebrief.js';
 import { downloadText, slugify } from '../lib/format.js';
 
-function Section({ title, children, onCopy, copyLabel }) {
+function Field({ label, value, onChange, placeholder }) {
   return (
-    <section className="plan-section">
-      <div className="section-head">
-        <h3>{title}</h3>
-        {onCopy && <button type="button" className="ghost" onClick={onCopy}>{copyLabel || 'Copy'}</button>}
-      </div>
-      {children}
-    </section>
+    <label className="field">
+      <span>{label}</span>
+      <input value={value || ''} placeholder={placeholder || 'Not stated — add it'} onChange={(e) => onChange(e.target.value)} />
+    </label>
   );
 }
 
-export default function PlanView({ plan, onCopy, onSave, isSaved }) {
+export default function PlanView({ plan, onChange, onCopy, onSave, saved }) {
   if (!plan) {
     return (
       <section className="card empty" id="plan">
         <h2>Your hiring plan will appear here</h2>
-        <p className="muted">Generate a plan to get screening questions, a search string, a weighted scorecard and outreach copy.</p>
+        <p className="muted">Generate a plan to get screening questions, search strings, a weighted scorecard and an outreach note.</p>
       </section>
     );
   }
-  const p = plan.parsed;
+  const completeness = computeCompleteness(plan);
+  const pct = Math.round((completeness.confirmed / completeness.total) * 100);
+  const set = (patch) => onChange({ ...plan, ...patch });
+  const setRow = (i, patch) => set({ scorecard: plan.scorecard.map((r, j) => (j === i ? { ...r, ...patch } : r)) });
   const markdown = planToMarkdown(plan);
+  const base = `${slugify(plan.title)}-hiring-plan`;
   return (
     <section className="card" id="plan" aria-labelledby="plan-heading">
       <div className="section-head">
         <h2 id="plan-heading">{plan.title}</h2>
-        <div className="actions">
-          <button type="button" className="ghost" onClick={() => onCopy(markdown, 'Markdown plan')}>Copy Markdown</button>
-          <button type="button" className="ghost" onClick={() => downloadText(`${slugify(plan.title)}-hiring-plan.md`, markdown)}>Download .md</button>
-          <button type="button" className="primary" onClick={onSave} disabled={isSaved}>{isSaved ? 'Saved' : 'Save plan'}</button>
-        </div>
+        <button type="button" className="primary" onClick={onSave} disabled={saved}>{saved ? 'Saved ✓' : 'Save plan'}</button>
       </div>
       <p>{plan.summary}</p>
-      <ul className="chips" aria-label="Parsed brief">
-        {[p.level, p.location, p.mode, p.budget, p.years, p.timeline, ...p.skills].map((chip) => <li key={chip}>{chip}</li>)}
-      </ul>
-      <div className="grid-2">
-        <Section title="Must-haves"><ul>{plan.mustHaves.map((i) => <li key={i}>{i}</li>)}</ul></Section>
-        <Section title="Nice-to-haves"><ul>{plan.niceToHaves.map((i) => <li key={i}>{i}</li>)}</ul></Section>
+      <div className="meter" aria-label={`Brief completeness ${completeness.confirmed} of ${completeness.total}`}>
+        <div className="meter-bar"><span style={{ width: `${pct}%` }} /></div>
+        <p className="muted">Brief completeness: {completeness.confirmed}/{completeness.total} confirmed{completeness.missing.length ? ` — missing: ${completeness.missing.join(', ')}` : ' — complete'}</p>
       </div>
-      <Section title="Screening questions" onCopy={() => onCopy(plan.questions.map((q, i) => `${i + 1}. ${q}`).join('\n'), 'Screening questions')}>
-        <ol>{plan.questions.map((q) => <li key={q}>{q}</li>)}</ol>
-      </Section>
-      <Section title="Search string" onCopy={() => onCopy(plan.searchString, 'Search string')}>
-        <code className="code-block">{plan.searchString}</code>
-      </Section>
-      <Section title="Scorecard">
-        <table className="scorecard">
-          <thead><tr><th>Criterion</th><th>Weight</th><th>Look for</th></tr></thead>
-          <tbody>{plan.scorecard.map((s) => <tr key={s.criterion}><td>{s.criterion}</td><td>{s.weight}%</td><td>{s.lookFor}</td></tr>)}</tbody>
+      <div className="actions">
+        <button type="button" className="ghost" onClick={() => onCopy(markdown, 'Markdown plan')}>Copy Markdown</button>
+        <button type="button" className="ghost" onClick={() => downloadText(`${base}.md`, markdown, 'text/markdown')}>Download .md</button>
+        <button type="button" className="ghost" onClick={() => downloadText(`${base}.json`, JSON.stringify(plan, null, 2), 'application/json')}>Download JSON</button>
+        <button type="button" className="ghost" onClick={() => downloadText(`${base}.csv`, planToCsv(plan), 'text/csv')}>Download CSV</button>
+        <button type="button" className="ghost" onClick={() => window.print()}>Print / PDF</button>
+      </div>
+      <h3>Role details (editable)</h3>
+      <div className="field-grid">
+        <Field label="Title" value={plan.title} onChange={(v) => set({ title: v })} />
+        <Field label="Role" value={plan.role} onChange={(v) => set({ role: v })} />
+        <Field label="Seniority" value={plan.seniority} onChange={(v) => set({ seniority: v })} />
+        <Field label="Location" value={plan.location} onChange={(v) => set({ location: v })} />
+        <Field label="Work mode" value={plan.workMode} onChange={(v) => set({ workMode: v })} />
+        <Field label="Time zone" value={plan.timezone} onChange={(v) => set({ timezone: v })} />
+        <Field label="Budget" value={plan.budget} onChange={(v) => set({ budget: v })} />
+        <Field label="Timeline" value={plan.timeline} onChange={(v) => set({ timeline: v })} />
+        <Field label="Skills (comma separated)" value={(plan.skills || []).join(', ')} onChange={(v) => set({ skills: v.split(',').map((s) => s.trim()).filter(Boolean) })} />
+      </div>
+      <h3>Must-haves</h3>
+      <textarea aria-label="Must-haves, one per line" rows={4} value={(plan.mustHaves || []).join('\n')} onChange={(e) => set({ mustHaves: e.target.value.split('\n') })} />
+      <h3>Nice-to-haves</h3>
+      <textarea aria-label="Nice-to-haves, one per line" rows={3} value={(plan.niceToHaves || []).join('\n')} onChange={(e) => set({ niceToHaves: e.target.value.split('\n') })} />
+      <h3>Screening questions</h3>
+      <ol className="questions">
+        {(plan.questions || []).map((q, i) => (
+          <li key={i}>
+            <textarea aria-label={`Screening question ${i + 1}`} rows={2} value={q.question || q} onChange={(e) => set({ questions: plan.questions.map((x, j) => (j === i ? { ...(typeof x === 'object' ? x : {}), question: e.target.value } : x)) })} />
+            {q.lookFor && <p className="muted">Look for: {q.lookFor}</p>}
+          </li>
+        ))}
+      </ol>
+      <h3>Search strings</h3>
+      {[['LinkedIn', 'linkedin'], ['Google X-ray', 'google'], ['GitHub', 'github']].map(([label, key]) => (
+        <div className="search-row" key={key}>
+          <div><strong>{label}</strong><code>{plan.searchStrings?.[key] || ''}</code></div>
+          <button type="button" className="ghost" onClick={() => onCopy(plan.searchStrings?.[key] || '', `${label} search string`)}>Copy</button>
+        </div>
+      ))}
+      <h3>Candidate scorecard</h3>
+      <div className="table-wrap">
+        <table>
+          <thead><tr><th>Criterion</th><th>Weight %</th><th>Rating 0–5</th><th>Notes</th><th /></tr></thead>
+          <tbody>
+            {(plan.scorecard || []).map((row, i) => (
+              <tr key={i}>
+                <td><input aria-label="Criterion" value={row.criterion} onChange={(e) => setRow(i, { criterion: e.target.value })} /></td>
+                <td><input aria-label="Weight" type="number" min="0" max="100" value={row.weight} onChange={(e) => setRow(i, { weight: Number(e.target.value) })} /></td>
+                <td><select aria-label="Rating" value={row.rating || 0} onChange={(e) => setRow(i, { rating: Number(e.target.value) })}>{[0, 1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}</select></td>
+                <td><input aria-label="Notes" value={row.notes || ''} onChange={(e) => setRow(i, { notes: e.target.value })} /></td>
+                <td><button type="button" className="ghost" aria-label={`Remove ${row.criterion}`} onClick={() => set({ scorecard: plan.scorecard.filter((_, j) => j !== i) })}>×</button></td>
+              </tr>
+            ))}
+          </tbody>
         </table>
-      </Section>
-      <Section title="Outreach" onCopy={() => onCopy(plan.outreach, 'Outreach message')}><p>{plan.outreach}</p></Section>
-      <Section title="Confirm first"><ul>{plan.risks.map((i) => <li key={i}>{i}</li>)}</ul></Section>
+      </div>
+      <div className="form-row">
+        <span>Weighted score: <strong>{weightedScore(plan.scorecard || [])} / 5</strong> · Total weight: {(plan.scorecard || []).reduce((s, r) => s + (Number(r.weight) || 0), 0)}%</span>
+        <span className="actions">
+          <button type="button" className="ghost" onClick={() => set({ scorecard: [...plan.scorecard, { criterion: 'New criterion', weight: 0, rating: 0, notes: '' }] })}>Add criterion</button>
+          <button type="button" className="ghost" onClick={() => set({ scorecard: normalizeScorecard(plan.scorecard) })}>Normalize to 100%</button>
+        </span>
+      </div>
+      <h3>Outreach note</h3>
+      <textarea aria-label="Outreach note" rows={3} value={plan.outreach || ''} onChange={(e) => set({ outreach: e.target.value })} />
+      <button type="button" className="ghost" onClick={() => onCopy(plan.outreach || '', 'Outreach note')}>Copy outreach</button>
+      {plan.risks && plan.risks.length > 0 && (
+        <><h3>Confirm next</h3><ul>{plan.risks.map((r) => <li key={r}>{r}</li>)}</ul></>
+      )}
     </section>
   );
 }

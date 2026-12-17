@@ -5,7 +5,7 @@ const SKILLS = [
   'React', 'TypeScript', 'JavaScript', 'Node.js', 'Python', 'Django',
   'FastAPI', 'Laravel', 'PHP', 'SQL', 'PostgreSQL', 'MySQL', 'MongoDB',
   'AWS', 'Azure', 'Docker', 'Kubernetes', 'Excel', 'Power BI', 'Tableau',
-  'Figma', 'SEO', 'Salesforce', 'HubSpot', 'Machine Learning', 'Data Analysis',
+  'Figma', 'SEO', 'Salesforce', 'HubSpot', 'Machine Learning', 'Data Analysis', 'LangGraph', 'LLM Agents', 'LLMs', 'RAG', 'Prompt Engineering',
 ];
 
 const ROLES = [
@@ -13,7 +13,7 @@ const ROLES = [
   'React Developer', 'Software Engineer', 'Data Analyst', 'Data Scientist',
   'Product Manager', 'UI/UX Designer', 'QA Engineer', 'DevOps Engineer',
   'Sales Representative', 'Marketing Manager', 'Customer Support Specialist',
-  'Accountant', 'HR Manager', 'Operations Manager', 'Content Writer',
+  'Accountant', 'HR Manager', 'Operations Manager', 'Content Writer', 'AI Engineer', 'Machine Learning Engineer',
 ];
 
 const CITIES = [
@@ -51,7 +51,7 @@ export function parseBrief(brief = '') {
         ? 'On-site'
         : '';
   const tzMatch = text.match(/\b(UTC|GMT)\s*[+-]?\d{1,2}(?::\d{2})?\b/i);
-  const timezone = tzMatch ? tzMatch[0].toUpperCase().replace(/\s+/g, '') : '';
+  const pkCities = ['Karachi', 'Lahore', 'Islamabad', 'Rawalpindi', 'Faisalabad', 'Multan', 'Peshawar', 'Quetta'];  const timezone = tzMatch ? tzMatch[0].toUpperCase().replace(/\s+/g, '') : pkCities.includes(location) ? 'PKT (UTC+5)' : '';
   const budgetMatch = text.match(/(?:PKR|Rs\.?|\$|USD|GBP|£|EUR|€)\s?[\d,]+(?:\.\d+)?\s?(?:k|lakh|lac|million)?/i);
   const budget = budgetMatch ? budgetMatch[0].trim() : '';
   const yearsMatch = lower.match(/(\d+)\s*\+?\s*(?:years?|yrs?)/);
@@ -120,7 +120,7 @@ export function weightedScore(scorecard) {
 export function createPlan(brief = '') {
   const text = String(brief).trim();
   const parsed = parseBrief(text);
-  const role = parsed.role || 'New Hire';
+  const role = parsed.role || 'Specialist';
   const title = [parsed.seniority, role].filter(Boolean).join(' ');
   const skills = parsed.skills;
   const mustHaves = [
@@ -171,7 +171,7 @@ export function createPlan(brief = '') {
     outreach: `Hi {{firstName}}, I am hiring a ${title}${parsed.location ? ` in ${parsed.location}` : ''}${skills.length ? ` (${skills.join(', ')})` : ''}. Your background looks like a strong match. Open to a short call this week?`,
     risks: [
       ...(!parsed.budget ? ['Budget not stated — confirm the range before outreach.'] : []),
-      ...(!parsed.timeline ? ['Timeline not stated — agree a target start date.'] : []),
+      ...(!parsed.timeline ? ['Timeline not stated — agree a target start date.'] : []),      ...(parsed.workMode === 'Remote' && !parsed.timezone ? ['Remote role — confirm the required time-zone overlap.'] : []),
       ...(!skills.length ? ['No named skills — add must-have tools to sharpen screening.'] : []),
     ],
     parsed,

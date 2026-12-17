@@ -1,1 +1,41 @@
-{"author":"Maryam Sohail Ahmed","dependencies":{"react":"^18.3.1","react-dom":"^18.3.1"},"description":"HireBrief turns one rough founder sentence into a structured hiring plan: role, skills, screening questions, search strings, an editable candidate scorecard and an outreach note. By Maryam Sohail Ahmed (MSA).","devDependencies":{"@testing-library/jest-dom":"^6.6.3","@testing-library/react":"^16.1.0","@vitejs/plugin-react":"^4.3.4","jsdom":"^25.0.1","vite":"^6.0.7","vitest":"^2.1.8"},"engines":{"node":">=18"},"keywords":["hiring","recruiting","hr-tech","react","vite","boolean-search","candidate-scorecard","screening-questions"],"license":"MIT","name":"hirebrief","private":true,"scripts":{"build":"vite build","dev":"vite","preview":"vite preview","test":"vitest run","test:watch":"vitest"},"type":"module","version":"1.0.0"}
+{
+  "name": "hirebrief",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HireBrief turns one rough founder sentence into a structured hiring plan: role, skills, screening questions, search strings, an editable candidate scorecard and an outreach note. By Maryam Sohail Ahmed (MSA).",
+  "type": "module",
+  "author": "Maryam Sohail Ahmed",
+  "license": "MIT",
+  "keywords": [
+    "hiring",
+    "recruiting",
+    "hr-tech",
+    "react",
+    "vite",
+    "boolean-search",
+    "candidate-scorecard",
+    "screening-questions"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^25.0.1",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  }
+}

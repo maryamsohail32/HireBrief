@@ -12,7 +12,7 @@ export default function BriefForm({ brief, onBriefChange, onGenerate }) {
       <textarea id="brief-input" value={brief} onChange={(e) => onBriefChange(e.target.value)} rows={4} placeholder="Hire a senior React developer in Karachi, hybrid, UTC+5, 3+ years with TypeScript, PKR 250,000 per month, urgent." />
       <div className="form-row">
         <span className="muted">{brief.trim().length} characters · Ctrl/⌘+Enter to generate</span>
-        <button type="button" className="primary" onClick={() => onGenerate()} disabled={!brief.trim()}>Generate hiring plan</button>
+        <button type="button" className="primary" onClick={() => onGenerate(brief)} disabled={!brief.trim()}>Generate hiring plan</button>
       </div>
       <div className="samples" aria-label="Sample briefs">
         {SAMPLE_BRIEFS.map((sample) => (

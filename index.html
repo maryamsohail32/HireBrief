@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HireBrief — one sentence in, hiring plan out</title>
+<style>
+:root{
+  --bg:#F6F1E7; --card:#FFFDF8; --ink:#2E2118; --muted:#6E5B47;
+  --brown:#3B2413; --deep:#241407; --copper:#B5651D; --copper-dark:#96520F;
+  --gold:#C9973F; --border:#E2D8C3; --border-strong:#D8C8A6; --sand:#EFE5D0;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1160px;margin:auto;padding:0 24px 64px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--border)}
+.logo{display:inline-flex;align-items:center;gap:11px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:23px;color:var(--deep);letter-spacing:.01em}
+.logo .dot{width:34px;height:34px;border-radius:10px;background:var(--brown);display:grid;place-items:center;color:#F3E3C2;font-size:16px;font-family:Georgia,serif}
+.by{font-weight:600;font-size:14.5px;color:var(--muted);letter-spacing:.02em}
+.by b{color:var(--brown);font-weight:700}
+.hero{padding:52px 0 6px;max-width:820px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin:0 0 16px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(40px,6vw,68px);line-height:1.06;margin:0;font-weight:700;color:var(--deep);letter-spacing:-.01em}
+h1 em{color:var(--copper);font-style:italic}
+.sub{font-size:18px;line-height:1.65;max-width:700px;margin:20px 0 0;color:#4A3826}
+.strip{margin:36px 0 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:12px 2px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.strip span::before{content:"— ";color:var(--gold)}
+.grid{display:grid;grid-template-columns:1fr 1.12fr;gap:28px;margin-top:36px;align-items:start}
+@media(max-width:880px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(59,36,19,.07)}
+.input-card{position:sticky;top:24px}
+@media(max-width:880px){.input-card{position:static}}
+label{font-weight:700;font-size:16.5px;display:flex;justify-content:space-between;align-items:baseline;color:var(--deep)}
+label small{font-weight:600;color:var(--muted);font-size:13px}
+textarea{width:100%;min-height:158px;margin-top:12px;border-radius:12px;border:1px solid var(--border-strong);background:#FBF6EA;color:var(--ink);padding:16px;font-size:16.5px;line-height:1.6;resize:vertical;font-family:inherit}
+textarea:focus{outline:2px solid var(--copper);outline-offset:1px;border-color:var(--copper)}
+.examples{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+.chip{border:1px solid var(--border-strong);background:var(--sand);border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:600;font-family:inherit;font-size:14.5px;color:var(--brown);transition:background .15s,border-color .15s}
+.chip:hover{background:#E7D9BC;border-color:var(--gold)}
+button.primary{width:100%;border:none;border-radius:12px;padding:16px;background:var(--brown);color:#F7EBD3;font-weight:700;font-size:16.5px;cursor:pointer;font-family:inherit;letter-spacing:.01em;transition:background .15s}
+button.primary:hover{background:var(--copper-dark)}
+.note{color:var(--muted);line-height:1.65;font-size:14px;margin:16px 2px 0}
+.out-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+h2{font-family:Georgia,serif;font-size:32px;margin:0;line-height:1.12;color:var(--deep);font-weight:700}
+.stamp{background:var(--sand);color:var(--copper-dark);font-weight:700;border:1px solid var(--border-strong);border-radius:999px;padding:6px 14px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
+.brief-quote{font-style:italic;color:#4A3826;line-height:1.65;border-left:3px solid var(--gold);padding-left:16px;margin:18px 0 4px;font-size:16px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 4px}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}}
+.tile{border:1px solid var(--border);background:#FBF6EA;border-radius:14px;padding:16px 18px}
+.tile b{font-size:21px;display:block;line-height:1.2;color:var(--deep);font-family:Georgia,serif}
+.tile span{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--copper)}
+h3{font-size:13.5px;text-transform:uppercase;letter-spacing:.11em;margin:28px 0 11px;color:var(--brown);display:flex;align-items:center;gap:10px}
+h3::after{content:"";flex:1;height:1px;background:var(--border)}
+.pill{display:inline-block;background:var(--sand);border:1px solid var(--border-strong);padding:6px 15px;border-radius:999px;margin:3px;font-weight:600;font-size:14.5px;color:var(--brown)}
+ul{line-height:1.7;padding-left:22px;margin:6px 0;color:#3A2A1A}
+li{margin:7px 0}li::marker{color:var(--copper)}
+code{display:block;white-space:pre-wrap;background:var(--deep);border-radius:12px;padding:16px;color:#F0DDB4;line-height:1.65;font-size:14px}
+.score-row{display:flex;align-items:center;gap:12px;margin:10px 0;font-weight:600;color:#3A2A1A}
+.score-row .bar{flex:1;height:10px;border-radius:999px;overflow:hidden;background:var(--sand)}
+.score-row .fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--copper))}
+.score-row b{width:44px;text-align:right;color:var(--brown)}
+.outreach{background:#FBF6EA;border:1px solid var(--border);border-radius:12px;padding:16px 18px;line-height:1.7;color:#3A2A1A}
+.actions{display:flex;gap:12px;margin-top:26px}
+.actions button{flex:1;border-radius:12px;padding:14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px;transition:background .15s}
+#copyBtn{background:var(--copper);color:#FFF7E8;border:none}
+#copyBtn:hover{background:var(--copper-dark)}
+#dlBtn{background:transparent;color:var(--brown);border:1px solid var(--border-strong)}
+#dlBtn:hover{background:var(--sand)}
+.footer{color:var(--muted);margin-top:40px;line-height:1.7;text-align:center;font-size:14.5px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);background:var(--deep);color:#F3E3C2;font-weight:600;padding:14px 24px;border-radius:999px;transition:transform .3s;z-index:9;box-shadow:0 12px 30px rgba(36,20,7,.3)}
+.toast.show{transform:translate(-50%,0)}
+.pop{animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style></head><body><main class="wrap">
+<div class="topbar"><div class="logo"><span class="dot">H</span>HireBrief</div><div class="by"><b>Maryam Sohail Ahmed</b> · MSA</div></div>
+
+<section class="hero">
+<p class="eyebrow">For founders and hiring teams</p>
+<h1>One sentence in.<br>A <em>hiring plan</em> out.</h1>
+<p class="sub">Founders think in rough sentences, recruiters need structure. HireBrief turns that one messy sentence into a proper search and screening plan: role, must-have skills, seniority, location, screening questions, search strings, scorecard and an outreach note.</p>
+</section>
+
+<div class="strip"><span>Role</span><span>Skills</span><span>Screening questions</span><span>Search string</span><span>Scorecard</span><span>Outreach note</span></div>
+
+<div class="grid">
+<section class="card input-card">
+<label for="brief">Founder's one-sentence brief <small id="count"></small></label>
+<textarea id="brief">We need a senior AI engineer in Karachi, hybrid, who can build LLM agents with Python and LangGraph, evaluate model quality, and mentor two juniors.</textarea>
+<div class="examples">
+<button class="chip" data-ex="We need a senior AI engineer in Karachi, hybrid, who can build LLM agents with Python and LangGraph, evaluate model quality, and mentor two juniors.">AI Engineer</button>
+<button class="chip" data-ex="Looking for a junior frontend developer remote in Pakistan with React, TypeScript and good UI sense for a fintech dashboard.">Frontend Developer</button>
+<button class="chip" data-ex="Need a data analyst in Lahore onsite, 2 years experience, SQL, Python, Power BI, who can explain insights to non-technical managers.">Data Analyst</button>
+<button class="chip" data-ex="Hiring a product manager remote, senior, B2B SaaS, roadmap, user research and analytics experience.">Product Manager</button>
+</div>
+<button class="primary" id="generate">Make my hiring plan →</button>
+<p class="note">Honest demo note: this prototype uses transparent rule-based parsing, so every output can be checked line by line. No candidate data is collected, nothing leaves your browser.</p>
+</section>
+
+<section class="card" id="output" aria-live="polite">
+ <div class="out-head"><h2>Senior AI Engineer</h2><span class="stamp">Plan ready</span></div>
+ <p class="brief-quote">"We need a senior AI engineer in Karachi, hybrid, who can build LLM agents with Python and LangGraph, evaluate model quality, and mentor two juniors."</p>
+ <div class="tiles"><div class="tile"><b>Karachi</b><span>Location</span></div><div class="tile"><b>Hybrid</b><span>Work mode</span></div><div class="tile"><b>PKT (UTC+5)</b><span>Timezone</span></div></div>
+ <h3>Must-have skills</h3><div><span class="pill">Python</span><span class="pill">LangGraph</span><span class="pill">LLM</span></div>
+ <h3>Screening questions</h3><ul><li>Walk me through a recent AI Engineer project you owned end to end.</li><li>Which of these have you used in production: Python, LangGraph, LLM? Show one concrete example.</li></ul>
+ <p class="note">Press "Make my hiring plan" to regenerate this panel from your own sentence.</p>
+</section>
+</div>
+<p class="footer">Built as a proof of concept for feedback. Next version can add an LLM parser, editable scorecards, a candidate pipeline and export to Notion or Google Sheets.</p>
+</main>
+<div class="toast" id="toast">Copied. Go hire someone great.</div>
+<script src="src/hirebrief.js"></script></body></html>

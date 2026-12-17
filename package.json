@@ -1,0 +1,13 @@
+{
+  "description": "One sentence in, a hiring plan out. By Maryam Sohail Ahmed (MSA).",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "hirebrief",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test tests/*.test.js"
+  },
+  "version": "0.1.0"
+}

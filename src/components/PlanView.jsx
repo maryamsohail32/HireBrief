@@ -47,7 +47,7 @@ export default function PlanView({ plan, onChange, onCopy, onSave, saved }) {
       <div className="field-grid">
         <Field label="Title" value={plan.title} onChange={(v) => set({ title: v })} />
         <Field label="Role" value={plan.role} onChange={(v) => set({ role: v })} />
-        <Field label="Seniority" value={plan.seniority} onChange={(v) => set({ seniority: v })} />
+        <Field label="Seniority" value={plan.seniority} onChange={(v) => set({ seniority: v })} /><Field label="Experience (years)" value={plan.years ?? ''} onChange={(v) => set({ years: v === '' ? null : Number(v) })} />
         <Field label="Location" value={plan.location} onChange={(v) => set({ location: v })} />
         <Field label="Work mode" value={plan.workMode} onChange={(v) => set({ workMode: v })} />
         <Field label="Time zone" value={plan.timezone} onChange={(v) => set({ timezone: v })} />
@@ -93,7 +93,7 @@ export default function PlanView({ plan, onChange, onCopy, onSave, saved }) {
         </table>
       </div>
       <div className="form-row">
-        <span>Weighted score: <strong>{Math.round(weightedScore(plan.scorecard || []) * 20)} / 100</strong> ({weightedScore(plan.scorecard || [])} / 5) · Verdict: <strong>{weightedScore(plan.scorecard || []) >= 4.25 ? 'Strong yes' : weightedScore(plan.scorecard || []) >= 3.5 ? 'Yes' : weightedScore(plan.scorecard || []) >= 2.5 ? 'Mixed' : weightedScore(plan.scorecard || []) > 0 ? 'No' : 'Not rated yet'}</strong> · Total weight: {(plan.scorecard || []).reduce((s, r) => s + (Number(r.weight) || 0), 0)}%</span>
+        <span>Weighted score: <strong>{Math.round(weightedScore(plan.scorecard || []) * 20)} / 100</strong> ({weightedScore(plan.scorecard || [])} / 5) · Verdict: <strong>{weightedScore(plan.scorecard || []) >= 4.25 ? 'Strong yes' : weightedScore(plan.scorecard || []) >= 3 ? 'Borderline' : weightedScore(plan.scorecard || []) > 0 ? 'Not yet' : 'Not rated yet'}</strong> · Total weight: {(plan.scorecard || []).reduce((s, r) => s + (Number(r.weight) || 0), 0)}%</span>
         <span className="actions">
           <button type="button" className="ghost" onClick={() => set({ scorecard: [...plan.scorecard, { criterion: 'New criterion', weight: 0, rating: 0, notes: '' }] })}>Add criterion</button>
           <button type="button" className="ghost" onClick={() => set({ scorecard: normalizeScorecard(plan.scorecard) })}>Normalize to 100%</button>

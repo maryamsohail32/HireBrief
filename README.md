@@ -16,8 +16,8 @@ into a complete, editable search and screening plan.
 | From one sentence, HireBrief builds | Details |
 | --- | --- |
 | **Structured role brief** | Role, seniority, location, work mode, timezone, experience signal and must-have skills, parsed from the sentence |
-| **Completeness check** | Shows how many facts the sentence actually confirmed (for example `5/6`) and names what is still to confirm, instead of inventing it |
-| **Editable plan** | Every field and skill can be edited in place; screening questions, search strings and the outreach note regenerate instantly |
+| **Completeness check** | Shows how many facts the sentence actually confirmed (for example `6/8`) and names what is still to confirm, instead of inventing it |
+| **Editable plan** | Every field and skill can be edited in place; screening questions, search strings and the outreach note are editable too |
 | **Screening questions** | Five questions tailored to the role, skills, location and work mode |
 | **Search strings** | Three ready-to-paste candidate searches: LinkedIn Boolean, Google X-ray (`site:linkedin.com/in ...`) and GitHub |
 | **Candidate scorecard** | Editable criteria and weights, one-click normalize to 100%, 1-5 ratings per criterion and a live weighted score out of 100 with a plain verdict (Strong yes, Borderline, Not yet) |

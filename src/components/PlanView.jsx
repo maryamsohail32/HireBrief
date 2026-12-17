@@ -34,7 +34,7 @@ export default function PlanView({ plan, onChange, onCopy, onSave, saved }) {
       <p>{plan.summary}</p>
       <div className="meter" aria-label={`Brief completeness ${completeness.confirmed} of ${completeness.total}`}>
         <div className="meter-bar"><span style={{ width: `${pct}%` }} /></div>
-        <p className="muted">Brief completeness: {completeness.confirmed}/{completeness.total} confirmed{completeness.missing.length ? ` — missing: ${completeness.missing.join(', ')}` : ' — complete'}</p>
+        <p className="muted">Brief completeness: {completeness.confirmed}/{completeness.total} confirmed{completeness.missing.length ? ` — To confirm: ${completeness.missing.join(', ')}` : ' — complete'}</p>
       </div>
       <div className="actions">
         <button type="button" className="ghost" onClick={() => onCopy(markdown, 'Markdown plan')}>Copy Markdown</button>
@@ -93,7 +93,7 @@ export default function PlanView({ plan, onChange, onCopy, onSave, saved }) {
         </table>
       </div>
       <div className="form-row">
-        <span>Weighted score: <strong>{weightedScore(plan.scorecard || [])} / 5</strong> · Total weight: {(plan.scorecard || []).reduce((s, r) => s + (Number(r.weight) || 0), 0)}%</span>
+        <span>Weighted score: <strong>{Math.round(weightedScore(plan.scorecard || []) * 20)} / 100</strong> ({weightedScore(plan.scorecard || [])} / 5) · Verdict: <strong>{weightedScore(plan.scorecard || []) >= 4.25 ? 'Strong yes' : weightedScore(plan.scorecard || []) >= 3.5 ? 'Yes' : weightedScore(plan.scorecard || []) >= 2.5 ? 'Mixed' : weightedScore(plan.scorecard || []) > 0 ? 'No' : 'Not rated yet'}</strong> · Total weight: {(plan.scorecard || []).reduce((s, r) => s + (Number(r.weight) || 0), 0)}%</span>
         <span className="actions">
           <button type="button" className="ghost" onClick={() => set({ scorecard: [...plan.scorecard, { criterion: 'New criterion', weight: 0, rating: 0, notes: '' }] })}>Add criterion</button>
           <button type="button" className="ghost" onClick={() => set({ scorecard: normalizeScorecard(plan.scorecard) })}>Normalize to 100%</button>

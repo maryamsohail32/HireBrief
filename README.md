@@ -47,6 +47,8 @@ leave the browser (`localStorage` only).
 ## Getting started
 
 ```bash
+git clone https://github.com/maryamsohail32/HireBrief.git
+cd HireBrief
 npm install
 npm run dev        # http://localhost:5173
 ```

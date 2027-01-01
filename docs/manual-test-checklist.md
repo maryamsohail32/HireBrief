@@ -13,3 +13,10 @@ Run through these cases after changing the parser or generated output. Use inven
 - [ ] The page remains usable at a narrow mobile width.
 
 Record the input used and the result observed; do not mark a case as passing from memory.
+
+## Conflicting or duplicated input
+
+- [ ] Seniority and years of experience that disagree (for example, "junior" with "8 years") are surfaced for the user to resolve, not silently merged.
+- [ ] A skill listed twice, or with different capitalisation, appears once in the brief, screening questions, and Boolean strings.
+- [ ] "Remote" together with a named city keeps both facts visible instead of dropping one.
+- [ ] Removing a skill from the edited brief also removes it from the scorecard, so no orphan criteria remain.

@@ -9,7 +9,7 @@ export function downloadText(filename, text) {
 }
 
 export function slugify(text) {
-  return String(text).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'hirebrief';
+  return String(text ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'hirebrief';
 }
 
 export function formatDate(iso) {
